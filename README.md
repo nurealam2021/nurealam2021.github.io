@@ -1,2 +1,28 @@
-# nurealam2021.github.io
-Professional Portfolio of Md. Nur-E-Alam
+# Md. Nur-E-Alam — Engineering Portfolio V6
+
+A static, responsive personal portfolio built with HTML, CSS and vanilla JavaScript. No package manager, build step or backend is required. Version 6 updates the navbar to display the full name without the initials mark, removes the implementation credit from the footer, and emphasizes read-only SSH-based network monitoring without SNMP. Version 5 added Fiber@Home employment history, custom software services, on-premises/cloud deployment options and direct email, phone and WhatsApp contacts. It retains the career timeline and both completed degrees, with four credential cards covering the three-course BUET CNAP program, Cisco ENSA course, CCEP exam and log analysis course. The original Red Team Leaders PDFs and issuer verification links are included. Employment and education information is owner-provided; specific job duties, graduation dates, and credential claims have not been invented.
+
+## Preview locally
+
+Open `index.html` in your browser after extracting the archive. Alternatively, run `python -m http.server 8000` in this directory and visit `http://localhost:8000`.
+
+## Add your portrait
+
+Replace the existing placeholder JPEG with your own photograph in `assets/` as **profile-photo.jpg** (JPEG format). The site will automatically show it instead of the initials placeholder. Before publishing, use a copy of the photo with EXIF/location metadata removed. No other changes are needed. The project illustrations are conceptual graphics, not real application screenshots.
+
+## Publish on GitHub Pages
+
+1. Sign in at https://github.com and create a **public** repository named `nurealam2021.github.io` (assuming it does not already exist). If it exists, review its contents before making changes; do not overwrite an existing site unintentionally.
+2. Upload the contents of this folder, including `assets`, `index.html`, `styles.css`, `script.js`, `.nojekyll` and `README.md`, at the root of the repository. Commit to `main`.
+3. Go to repository Settings → Pages → Build and deployment → Source → Deploy from a branch. Choose `main`, `/ (root)`, then Save.
+4. Check the Pages deployment status and use the published URL once deployment succeeds: https://nurealam2021.github.io/.
+
+## Review before publishing
+
+Confirm the professional description, degree, skills and permission to publicly name the projects. The owner supplied and requested public display of an email address and phone/WhatsApp number. They will be visible to visitors and search engines; remove them from index.html before publishing if you change your mind. No confidential screenshots, customer data or server credentials have been included. The 2024 dates for Fiber@Home and Bangladesh Specialized Hospital may overlap; confirm the employment dates before publishing. Service features are customizable offerings, not claims about completed customer installations.
+
+## Credentials
+
+Certificate images and the two original Red Team Leaders PDFs are in `assets/certificates/`. The CCEP and Log Analysis preview images are rendered from their original PDFs, which remain unchanged. Their public cards use the owner-provided dashboard pass/completion dates, with the printed PDF issuance dates separately labeled (one day earlier). The BUET CNAP full-program certificate is included as the original image, together with the previously supplied Cisco ENSA certificate. Grades are displayed exactly as printed. Both are training completion credentials, not proof of passing the separate Cisco CCNA exam. The issuer links are reproduced as supplied, not independently authenticated. Review all documents and public disclosure permissions before publishing.
+
+For an existing GitHub Pages deployment, replace the old website files with V6 contents, including the certificates directory. Keep your own `assets/profile-photo.jpg` if you already replaced the placeholder.
