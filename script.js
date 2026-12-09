@@ -20,7 +20,3 @@ const filters = [...document.querySelectorAll('.filter')];
 const projects = [...document.querySelectorAll('.project')];
 filters.forEach(button => button.addEventListener('click', () => { filters.forEach(item => { const active=item===button; item.classList.toggle('active',active); item.setAttribute('aria-pressed',String(active)); }); projects.forEach(project => { project.hidden = button.dataset.filter !== 'all' && project.dataset.category !== button.dataset.filter; }); }));
 document.querySelector('#year').textContent = new Date().getFullYear();
-// Automatically use the owner-supplied photo when it is added to assets.
-const profilePhoto = new Image();
-profilePhoto.onload = () => { const portrait = document.querySelector('#portrait'); portrait.src = profilePhoto.src; portrait.alt = 'Portfolio profile image'; };
-profilePhoto.src = 'assets/profile-photo.jpg';
