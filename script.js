@@ -169,14 +169,56 @@ document.querySelector('#year').textContent = new Date().getFullYear();
   if(photoTimer!==null)clearTimeout(photoTimer);
   sloganTimer=photoTimer=null;
  };
- function showSlogan(index){
-  headlines.forEach((node,i)=>{
-   node.classList.toggle('is-active',i===index);
-   if(i===index)node.removeAttribute('aria-hidden');
-   else node.setAttribute('aria-hidden','true');
+ // Reserve the complete text geometry with invisible characters, rather than
+ // changing the heading's width/height on every keystroke. Keep words intact.
+ const heading=hero.querySelector('.hero-headlines');
+ const typeDelay=65,deleteDelay=35,holdDelay=2300,gapDelay=280;
+ let phase='hold',typed=0;
+ const fullLabels=headlines.map(node=>{const accent=node.querySelector('em');return node.firstChild.textContent.trim()+' '+(accent?accent.textContent.trim():'')});
+ const glyphs=headlines.map(node=>{
+  const result=[];
+  // Preserve the original line break and accent markup.
+  const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+  const texts=[];
+  while(walker.nextNode())texts.push(walker.currentNode);
+  for(const text of texts){
+   const fragment=document.createDocumentFragment();
+   for(const token of text.nodeValue.split(/(\s+)/)){
+    if(!token)continue;
+    if(/^\s+$/.test(token)){fragment.appendChild(document.createTextNode(token));continue}
+    const word=document.createElement('span');
+    word.className='hero-type-word';
+    for(const char of Array.from(token)){
+     const glyph=document.createElement('span');
+     glyph.className='hero-type-char';
+     glyph.textContent=char;
+     word.appendChild(glyph);result.push(glyph);
+    }
+    fragment.appendChild(word);
+   }
+   text.replaceWith(fragment);
+  }
+  node.setAttribute('aria-hidden','true');
+  return result;
+ });
+ // The accessible heading exposes complete slogans, never individual keystrokes.
+ heading.classList.add('is-typewriter');
+ function paint(count){
+  const list=glyphs[sloganIndex];
+  typed=Math.max(0,Math.min(count,list.length));
+  list.forEach((glyph,i)=>{
+   glyph.classList.toggle('is-revealed',i<typed);
+   glyph.classList.toggle('is-caret',typed>0&&i===typed-1);
+   glyph.classList.toggle('is-caret-start',typed===0&&i===0);
   });
-  sloganIndex=index;
  }
+ function showSlogan(index,count){
+  headlines.forEach((node,i)=>node.classList.toggle('is-active',i===index));
+  sloganIndex=index;
+  heading.setAttribute('aria-label',fullLabels[index].replace(/\s+/g,' '));
+  paint(count);
+ }
+ showSlogan(0,glyphs[0].length);
  function loadPhoto(index){
   return new Promise(resolve=>{
    const img=new Image();
@@ -227,12 +269,16 @@ document.querySelector('#year').textContent = new Date().getFullYear();
  function prepare(){if(!prepared)prepared=nextPhoto(photoIndex);return prepared}
  function scheduleSlogan(){
   if(!running()||sloganTimer!==null)return;
+  const delay=phase==='hold'?holdDelay:phase==='gap'?gapDelay:phase==='delete'?deleteDelay:typeDelay;
   sloganTimer=setTimeout(()=>{
    sloganTimer=null;
    if(!running())return;
-   showSlogan((sloganIndex+1)%headlines.length);
+   if(phase==='hold'){phase='delete';paint(typed-1)}
+   else if(phase==='delete'){paint(typed-1);if(typed===0)phase='gap'}
+   else if(phase==='gap'){showSlogan((sloganIndex+1)%headlines.length,0);phase='type'}
+   else{paint(typed+1);if(typed===glyphs[sloganIndex].length)phase='hold'}
    scheduleSlogan();
-  },5000);
+  },delay);
  }
  function schedulePhoto(){
   if(!running()||!ready||busy||photoTimer!==null)return;
@@ -256,7 +302,12 @@ document.querySelector('#year').textContent = new Date().getFullYear();
    }
   },6000);
  }
- function sync(){clearTimers();if(running()){scheduleSlogan();schedulePhoto()}}
+ function sync(){
+  clearTimers();
+  heading.classList.toggle('is-typing-running',running());
+  if(running()){scheduleSlogan();schedulePhoto()}
+  else{paint(glyphs[sloganIndex].length);phase='hold'}
+ }
  document.addEventListener('visibilitychange',sync);
  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-ambient']});
  if('IntersectionObserver' in window){

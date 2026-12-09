@@ -411,3 +411,15 @@ html[data-ambient="on"] .hero-photo-layer.is-active{transition-delay:0s}
 @media(max-width:720px){
  .hero-headlines .hero-slogan--long{font-size:.72em;line-height:1.16}
 }
+
+/* V7.5.2 — type, hold, erase, repeat; no heading reflow. */
+.hero-headlines.is-typewriter .hero-slogan{transition:none!important;transform:none}
+.hero-headlines.is-typewriter .hero-type-word{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.hero-headlines.is-typewriter .hero-type-char{position:relative;visibility:hidden}
+.hero-headlines.is-typewriter .hero-slogan.is-active .hero-type-char.is-revealed{visibility:visible}
+.hero-headlines.is-typewriter.is-typing-running .hero-slogan.is-active .hero-type-char.is-caret::after,
+.hero-headlines.is-typewriter.is-typing-running .hero-slogan.is-active .hero-type-char.is-caret-start::before{
+ content:"";position:absolute;visibility:visible;top:.14em;bottom:.10em;width:2px;background:var(--accent);border-radius:1px;pointer-events:none;
+}
+.hero-headlines.is-typewriter .hero-type-char.is-caret::after{right:-.025em}
+.hero-headlines.is-typewriter .hero-type-char.is-caret-start::before{left:0}
