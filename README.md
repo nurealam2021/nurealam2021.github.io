@@ -38,3 +38,10 @@ Development branch: `portfolio-v7`. Production remains on `main` until acceptanc
 
 Preview using `Start-Process .\index.html` on Windows, or a local static server.
 Acceptance: test 320, 375, 768, 1024 and 1440px; no horizontal page scroll; mobile menu opens/closes; theme persists; project filters and details work; certificate viewer opens, zooms and closes with Escape; PDFs and verification links open; WhatsApp, email and phone links work; reduced motion preference respected. Review both themes. Merge only after browser acceptance.
+
+## V7.1 — technical ambient animation
+- Inline SVG circuit traces, software symbols, network nodes and moving data packets in the hero and selected work sections; a restrained page-wide background texture.
+- Responsive mobile simplification and independent light-theme styling. No external libraries, canvas, timers or network requests.
+- Hero animation toggle remembers the user's choice. OS reduced-motion settings override it; off-screen and hidden-tab animations stop.
+- Existing content, photo, Open Graph data, certificates, contact links, project filters and V7 interactions remain unchanged.
+- CSS and JS URLs now use version 7.1.0. Preview in browser before merging. Verify visible packet movement, toggle pause/resume and persistence after refresh, mobile scrolling, light theme, reduced motion and navigation/credential regression checks.

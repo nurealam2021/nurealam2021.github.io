@@ -117,3 +117,48 @@ footer{padding-bottom:64px}
 @media(max-width:720px){.shell{width:calc(100% - 32px)}.hero{grid-template-columns:minmax(0,1fr);padding-block:42px 52px;gap:34px}.hero h1{font-size:clamp(2.5rem,10vw,4.7rem)}.hero-visual{max-width:420px}.two-col,.research-grid,.contact,.degree-grid,.credential-grid,.service-grid,.deployment-panel,.deployment-options,.projects,.career-entry{grid-template-columns:minmax(0,1fr)}.section-heading{align-items:stretch}.section-heading>.button{align-self:flex-start;max-width:100%;white-space:normal}.hero-meta{gap:6px 12px}.hero-meta span+span:before{display:none}.career-entry{gap:12px}.credential-grid{gap:16px}.hero .actions{gap:8px}.hero .actions .button{flex:1 1 140px}.header .nav{padding-inline:10px}.nav-actions{gap:6px}.visual-top{font-size:.58rem}.visual-bottom strong{font-size:.88rem}.quick-actions{bottom:max(10px,env(safe-area-inset-bottom));right:max(10px,env(safe-area-inset-right))}.whatsapp-action{width:48px;padding:0}.whatsapp-action span{display:none}.viewer-toolbar,.viewer-controls{padding:8px;gap:5px}}
 @media(max-width:380px){.shell{width:calc(100% - 24px)}.hero h1{font-size:2.55rem}.brand{font-size:.88rem}.brand small{font-size:.48rem}.header .nav{gap:6px;padding-inline:8px}.nav-actions{gap:4px}.skill-grid{grid-template-columns:minmax(0,1fr)}.contact-method{grid-template-columns:36px minmax(0,1fr) auto;gap:8px;padding:10px}.contact-symbol{width:36px;height:36px}.contact-method strong{font-size:.85rem}.credential-grades div{padding:7px}.viewer-controls a{flex:1}}
 @media(prefers-reduced-motion:reduce){.demo-links,.v7-enter{animation:none!important}.hero-orbit{opacity:.5}html{scroll-behavior:auto}}
+
+/* V7.1 — decorative software / automation / network motion.
+   Static by default; JavaScript opts in only for visible regions. */
+:root{--ambient-ink:#b1df7b;--ambient-node:#20382e}
+html[data-theme="light"]{--ambient-ink:#396c36;--ambient-node:#e2edd8}
+main{background-image:radial-gradient(ellipse at 85% 15%,color-mix(in srgb,var(--accent) 3%,transparent),transparent 45%);background-size:100% 920px;background-repeat:repeat-y}
+.hero,.projects-section{position:relative;isolation:isolate}
+.hero:before{opacity:.8}
+.tech-ambient{position:absolute;inset:0;overflow:hidden;pointer-events:none;user-select:none;z-index:-1;color:var(--ambient-ink)}
+.tech-ambient-svg{display:block;width:100%;height:100%;overflow:hidden}
+.tech-ambient--hero{opacity:.65;mask-image:linear-gradient(90deg,transparent 1%,#000 18%,#000 89%,transparent 100%)}
+.tech-ambient--projects{opacity:.38;mask-image:linear-gradient(180deg,#000,transparent 88%)}
+.ambient-traces{opacity:.24}
+.ambient-nodes{fill:var(--ambient-node);opacity:.64}
+.ambient-node-glow{fill:currentColor;opacity:.8}
+.ambient-symbols{opacity:.25;letter-spacing:1.5px}
+.ambient-signal{stroke-dasharray:24 976;stroke-dashoffset:0;opacity:.85;animation:none}
+.hero-copy,.hero-visual,.projects-section>.shell{position:relative}
+.hero-copy:before{content:"";position:absolute;inset:-18px -16px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 28% 48%,var(--bg) 12%,color-mix(in srgb,var(--bg) 80%,transparent) 44%,transparent 77%)}
+@keyframes ambient-packet-flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-1000}}
+html[data-ambient="on"] .tech-ambient[data-in-view="yes"] .ambient-signal{animation:ambient-packet-flow var(--signal-duration,16s) linear infinite;animation-delay:var(--signal-delay,0s)}
+html[data-ambient="on"] .tech-ambient[data-in-view="yes"] .ambient-node-glow{animation:ambient-node-breathe 7s ease-in-out infinite alternate}
+@keyframes ambient-node-breathe{from{opacity:.45}to{opacity:.9}}
+/* Stop the existing topology loop too when decorative motion is disabled. */
+html:not([data-ambient="on"]) .demo-links{animation:none}
+html[data-ambient="on"] .demo-links{animation-play-state:paused}
+html[data-ambient="on"] .projects-section[data-ambient-visible="yes"] .demo-links{animation-play-state:running}
+.ambient-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:15px;padding:7px 12px;background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--muted);font-size:.76rem;font-weight:600;letter-spacing:.01em}
+.ambient-toggle[hidden]{display:none}
+.ambient-toggle:hover:not(:disabled){border-color:var(--accent);color:var(--text)}
+.ambient-toggle:disabled{cursor:default;opacity:.85}
+.ambient-toggle-icon{color:var(--accent);font-size:.95rem;line-height:1;min-width:14px;text-align:center}
+html[data-theme="light"] .tech-ambient--hero{opacity:.48}
+html[data-theme="light"] .tech-ambient--projects{opacity:.26}
+@media(max-width:720px){
+  .tech-ambient--hero{inset:0;opacity:.38;mask-image:linear-gradient(180deg,transparent,#000 22%,#000 82%,transparent)}
+  html[data-theme="light"] .tech-ambient--hero{opacity:.3}
+  .tech-ambient--projects{opacity:.24}
+  .ambient-secondary,.ambient-symbols{display:none}
+  .ambient-signal{stroke-width:2}
+  .hero-copy:before{inset:-10px;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--bg) 90%,transparent) 28%,transparent 85%)}
+}
+@media(prefers-reduced-motion:reduce){
+  .tech-ambient *, .demo-links{animation:none!important}
+}
