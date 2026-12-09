@@ -365,12 +365,12 @@ html[data-theme="light"] .binary-white{stroke:#597b9b;stroke-width:.16;paint-ord
  html[data-ambient="on"] .enterprise-ambient .circuit-binary{animation:binary-soft-pulse var(--binary-duration,5s) ease-in-out var(--binary-delay,0s) infinite running!important}
 }
 
-/* V7.4.2 — brighter machine-code layer only; preserve the calm reading mask. */
-.circuit-code{opacity:.26}
-html[data-theme="light"] .circuit-code{opacity:.23}
+/* V7.4.3 — brighter machine-code layer only; preserve the calm reading mask. */
+.circuit-code{opacity:.45}
+html[data-theme="light"] .circuit-code{opacity:.40}
 @keyframes binary-soft-pulse{0%,100%{opacity:.55}50%{opacity:1}}
 html:not([data-theme="light"]) .circuit-binary{text-shadow:0 0 3px rgba(183,233,162,.22)}
 html[data-theme="light"] .binary-white{stroke-width:.24}
 @media(max-width:720px){
- .circuit-code,html[data-theme="light"] .circuit-code{opacity:.15}
+ .circuit-code,html[data-theme="light"] .circuit-code{opacity:.30}
 }
