@@ -26,3 +26,15 @@ Confirm the professional description, degree, skills and permission to publicly 
 Certificate images and the two original Red Team Leaders PDFs are in `assets/certificates/`. The CCEP and Log Analysis preview images are rendered from their original PDFs, which remain unchanged. Their public cards use the owner-provided dashboard pass/completion dates, with the printed PDF issuance dates separately labeled (one day earlier). The BUET CNAP full-program certificate is included as the original image, together with the previously supplied Cisco ENSA certificate. Grades are displayed exactly as printed. Both are training completion credentials, not proof of passing the separate Cisco CCNA exam. The issuer links are reproduced as supplied, not independently authenticated. Review all documents and public disclosure permissions before publishing.
 
 For an existing GitHub Pages deployment, replace the old website files with V6 contents, including the certificates directory. Keep your own `assets/profile-photo.jpg` if you already replaced the placeholder.
+
+## Portfolio V7 — premium interactive development
+Development branch: `portfolio-v7`. Production remains on `main` until acceptance.
+- Responsive layout refinements, glass-effect sticky navigation, active section and scroll progress.
+- Motion-enhanced cards and an illustrative SSH network topology (not live data).
+- Keyboard-accessible native certificate viewer, zoom and original links.
+- Direct profile photograph, existing social preview metadata, credentials and contact information preserved.
+- CSS/JS asset URLs versioned for this release; increment on future changes.
+- No additional libraries or backend.
+
+Preview using `Start-Process .\index.html` on Windows, or a local static server.
+Acceptance: test 320, 375, 768, 1024 and 1440px; no horizontal page scroll; mobile menu opens/closes; theme persists; project filters and details work; certificate viewer opens, zooms and closes with Escape; PDFs and verification links open; WhatsApp, email and phone links work; reduced motion preference respected. Review both themes. Merge only after browser acceptance.
