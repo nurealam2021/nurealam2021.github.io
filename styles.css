@@ -333,3 +333,34 @@ html[data-theme="light"] .circuit-code{opacity:.085}
  .enterprise-ambient,.hero:before{display:none}
  .hero-visual,.career-card,.degree-card,.credential-card,.project,.service-card,.skill-grid article,.research-card,.initiative,.deployment-panel,.contact-method,.header .nav,.quick-action{background:Canvas;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-color:CanvasText}
 }
+
+/* V7.4.1 — background-only color accents and gentle binary pulses.
+   Keep the V7.4 reading mask and surface colors. No hard strobe or flashing. */
+:root{
+ --binary-red:#e58c92;--binary-green:#b7e9a2;--binary-yellow:#efda8d;--binary-white:#eef5fc;
+ --packet-white:#edf5ff;--packet-green:#a9e6aa;--packet-blue:#8dc9f5;
+}
+html[data-theme="light"]{
+ --binary-red:#ad3f4c;--binary-green:#5d953a;--binary-yellow:#9b741d;--binary-white:#ffffff;
+ --packet-white:#ffffff;--packet-green:#538e51;--packet-blue:#417da9;
+}
+.circuit-packet--white{stroke:var(--packet-white)}
+.circuit-packet--green{stroke:var(--packet-green)}
+.circuit-packet--blue{stroke:var(--packet-blue)}
+.circuit-binary .binary-red{fill:var(--binary-red)}
+.circuit-binary .binary-green{fill:var(--binary-green)}
+.circuit-binary .binary-yellow{fill:var(--binary-yellow)}
+.circuit-binary .binary-white{fill:var(--binary-white)}
+.circuit-binary{opacity:.8;animation:binary-soft-pulse var(--binary-duration,5s) ease-in-out var(--binary-delay,0s) infinite;animation-play-state:paused}
+@keyframes binary-soft-pulse{0%,100%{opacity:.38}50%{opacity:1}}
+html[data-ambient="on"] .circuit-binary{animation-play-state:running}
+.circuit-code{opacity:.14}
+html[data-theme="light"] .circuit-code{opacity:.13}
+html[data-theme="light"] .circuit-packet--white{filter:drop-shadow(0 0 1px #597b9b)}
+html[data-theme="light"] .binary-white{stroke:#597b9b;stroke-width:.16;paint-order:stroke fill}
+@media(max-width:720px){
+ .circuit-code,html[data-theme="light"] .circuit-code{opacity:.09}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-ambient="on"] .enterprise-ambient .circuit-binary{animation:binary-soft-pulse var(--binary-duration,5s) ease-in-out var(--binary-delay,0s) infinite running!important}
+}
