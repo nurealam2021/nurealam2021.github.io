@@ -45,3 +45,7 @@ Acceptance: test 320, 375, 768, 1024 and 1440px; no horizontal page scroll; mobi
 - Hero animation toggle remembers the user's choice. OS reduced-motion settings override it; off-screen and hidden-tab animations stop.
 - Existing content, photo, Open Graph data, certificates, contact links, project filters and V7 interactions remain unchanged.
 - CSS and JS URLs now use version 7.1.0. Preview in browser before merging. Verify visible packet movement, toggle pause/resume and persistence after refresh, mobile scrolling, light theme, reduced motion and navigation/credential regression checks.
+
+## V7.2 — continuous enterprise circuit background
+Supersedes the V7.1 local hero and project background layers. One fixed decorative viewport layer spans the entire portfolio with flowing circuit packets, connected nodes, and slowly scrolling binary/hexadecimal and software-themed code streams. The displayed code and signals are illustrative, not real machine activity or network telemetry. Desktop and mobile use separate SVG layouts; content cards stay opaque and section surfaces translucent. The motion control is now in the persistent quick-action group beside WhatsApp, with its existing saved preference, reduced-motion override and hidden-tab pause. No external dependencies. CSS/JS version: 7.2.0.
+Acceptance: scroll from hero through footer in both themes; verify continuous background, contrast, no horizontal overflow, motion toggle, mobile view, and all existing interactions.

@@ -106,54 +106,40 @@ document.querySelector('#year').textContent = new Date().getFullYear();
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => { full.removeAttribute('src'); if (opener) opener.focus(); });
 })();
-
-/* V7.1: opt-in decorative motion, pause preference, visibility and OS settings. */
+/* V7.2 — page-wide decorative motion, persistent preference and tab visibility. */
 (() => {
-  const toggle = document.getElementById('ambient-toggle');
-  const label = document.getElementById('ambient-state');
-  const icon = toggle && toggle.querySelector('.ambient-toggle-icon');
-  const layers = [...document.querySelectorAll('.tech-ambient')];
-  if (!toggle || !label || !icon || !layers.length) return;
-  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = false;
-  try { paused = localStorage.getItem('portfolio-ambient-paused') === 'true'; } catch (_) {}
-  const sync = () => {
-    const enabled = !paused && !preference.matches;
-    document.documentElement.dataset.ambient = enabled && !document.hidden ? 'on' : 'off';
-    toggle.setAttribute('aria-pressed', String(enabled));
-    toggle.disabled = preference.matches;
-    label.textContent = preference.matches ? 'Animation off (system)' : enabled ? 'Animation on' : 'Animation off';
-    icon.textContent = enabled ? 'Ⅱ' : '▷';
-    toggle.title = preference.matches ? 'Reduced motion is enabled in your device settings' : enabled ? 'Pause decorative animation' : 'Resume decorative animation';
-  };
-  toggle.addEventListener('click', () => {
-    if (preference.matches) return;
-    paused = !paused;
-    try { localStorage.setItem('portfolio-ambient-paused', String(paused)); } catch (_) {}
-    sync();
-  });
-  if (preference.addEventListener) preference.addEventListener('change', sync);
-  else if (preference.addListener) preference.addListener(sync);
-  document.addEventListener('visibilitychange', sync);
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        const visible = entry.isIntersecting ? 'yes' : 'no';
-        entry.target.dataset.inView = visible;
-        if (entry.target.classList.contains('tech-ambient--projects')) {
-          entry.target.closest('.projects-section').dataset.ambientVisible = visible;
-        }
-      }
-    }, {threshold: 0});
-    layers.forEach(layer => observer.observe(layer));
-  } else {
-    // Static background on browsers without viewport observation.
-    paused = true;
-    toggle.disabled = true;
-    label.textContent = 'Animation unavailable';
-    icon.textContent = '▷';
-    return;
-  }
-  toggle.hidden = false;
+ const toggle=document.getElementById('ambient-toggle');
+ const label=document.getElementById('ambient-state');
+ const icon=toggle && toggle.querySelector('.ambient-toggle-icon');
+ const layer=document.getElementById('enterprise-ambient');
+ if(!toggle || !label || !icon || !layer) return;
+ const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let paused=false;
+ try{paused=localStorage.getItem('portfolio-ambient-paused')==='true'}catch(_){}
+ const sync=()=>{
+  const enabled=!paused && !preference.matches;
+  document.documentElement.dataset.ambient=enabled && !document.hidden?'on':'off';
+  toggle.setAttribute('aria-pressed',String(enabled));
+  toggle.disabled=preference.matches;
+  label.textContent=preference.matches?'Motion off (system)':enabled?'Motion on':'Motion off';
+  icon.textContent=enabled?'Ⅱ':'▷';
+  toggle.title=preference.matches?'Reduced motion is enabled in your device settings':enabled?'Pause background animation':'Resume background animation';
+ };
+ toggle.addEventListener('click',()=>{
+  if(preference.matches)return;
+  paused=!paused;
+  try{localStorage.setItem('portfolio-ambient-paused',String(paused))}catch(_){}
   sync();
+ });
+ if(preference.addEventListener)preference.addEventListener('change',sync);
+ else if(preference.addListener)preference.addListener(sync);
+ document.addEventListener('visibilitychange',sync);
+ const projects=document.getElementById('projects');
+ if(projects && 'IntersectionObserver' in window){
+  new IntersectionObserver(entries=>{
+   for(const entry of entries)entry.target.dataset.ambientVisible=entry.isIntersecting?'yes':'no';
+  },{threshold:0}).observe(projects);
+ }
+ toggle.hidden=false;
+ sync();
 })();
