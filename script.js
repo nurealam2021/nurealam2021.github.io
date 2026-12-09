@@ -149,3 +149,132 @@ document.querySelector('#year').textContent = new Date().getFullYear();
  toggle.hidden=false;
  sync();
 })();
+
+/* V7.5 — independently timed hero slogans and photo rotation.
+   No directory listing, no remote services, no repeated missing-file requests.
+   Start with the existing portrait; discover numbered local images on demand. */
+(() => {
+ const hero=document.getElementById('home');
+ const stage=document.getElementById('hero-photo-stage');
+ const headlines=hero ? Array.from(hero.querySelectorAll('.hero-slogan')) : [];
+ const layers=stage ? Array.from(stage.querySelectorAll('.hero-photo-layer')) : [];
+ if(!hero || headlines.length<2 || layers.length!==2)return;
+ const candidates=Array.from({length:8},(_,i)=>'assets/pic'+(i+1)+'.jpg');
+ const failed=new Set();
+ let sloganIndex=0,photoIndex=-1,activeLayer=0;
+ let visible=true,sloganTimer=null,photoTimer=null,prepared=null,ready=false,busy=false;
+ const running=()=>visible&&!document.hidden&&document.documentElement.dataset.ambient==='on';
+ const clearTimers=()=>{
+  if(sloganTimer!==null)clearTimeout(sloganTimer);
+  if(photoTimer!==null)clearTimeout(photoTimer);
+  sloganTimer=photoTimer=null;
+ };
+ function showSlogan(index){
+  headlines.forEach((node,i)=>{
+   node.classList.toggle('is-active',i===index);
+   if(i===index)node.removeAttribute('aria-hidden');
+   else node.setAttribute('aria-hidden','true');
+  });
+  sloganIndex=index;
+ }
+ function loadPhoto(index){
+  return new Promise(resolve=>{
+   const img=new Image();
+   let settled=false;
+   const finish=value=>{
+    if(settled)return;
+    settled=true;
+    clearTimeout(timeout);
+    img.onload=img.onerror=null;
+    resolve(value);
+   };
+   const timeout=setTimeout(()=>finish(null),8000);
+   img.onload=()=>finish(img.naturalWidth>0?{index,src:img.src}:null);
+   img.onerror=()=>finish(null);
+   img.decoding='async';
+   img.src=candidates[index];
+  });
+ }
+ async function nextPhoto(after){
+  for(let step=1;step<=candidates.length;step++){
+   const index=(after+step)%candidates.length;
+   if(index===after||failed.has(index))continue;
+   const photo=await loadPhoto(index);
+   if(photo)return photo;
+   failed.add(index);
+  }
+  return null;
+ }
+ async function displayPhoto(photo,initial=false){
+  const target=layers[1-activeLayer];
+  target.src=photo.src;
+  if(typeof target.decode==='function'){
+   try{await target.decode()}catch(_){return false}
+  }
+  if(!initial&&!running())return false;
+  if(!target.naturalWidth)return false;
+  const outgoing=layers[activeLayer];
+  target.alt='Portfolio photograph '+(photo.index+1);
+  target.removeAttribute('aria-hidden');
+  target.classList.add('is-active');
+  outgoing.classList.remove('is-active');
+  outgoing.setAttribute('aria-hidden','true');
+  outgoing.alt='';
+  activeLayer=1-activeLayer;
+  photoIndex=photo.index;
+  return true;
+ }
+ function prepare(){if(!prepared)prepared=nextPhoto(photoIndex);return prepared}
+ function scheduleSlogan(){
+  if(!running()||sloganTimer!==null)return;
+  sloganTimer=setTimeout(()=>{
+   sloganTimer=null;
+   if(!running())return;
+   showSlogan((sloganIndex+1)%headlines.length);
+   scheduleSlogan();
+  },5000);
+ }
+ function schedulePhoto(){
+  if(!running()||!ready||busy||photoTimer!==null)return;
+  photoTimer=setTimeout(async()=>{
+   photoTimer=null;
+   if(!running())return;
+   busy=true;
+   try{
+    const photo=await prepare();
+    if(!photo)return;
+    if(!running())return;
+    const shown=await displayPhoto(photo);
+    if(shown){prepared=null;prepare()}
+    else if(running()){failed.add(photo.index);prepared=null;prepare()}
+   }finally{
+    busy=false;
+    if(prepared){
+     const candidate=await prepared;
+     if(candidate)schedulePhoto();
+    }
+   }
+  },6000);
+ }
+ function sync(){clearTimers();if(running()){scheduleSlogan();schedulePhoto()}}
+ document.addEventListener('visibilitychange',sync);
+ new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-ambient']});
+ if('IntersectionObserver' in window){
+  new IntersectionObserver(entries=>{
+   visible=entries.some(e=>e.isIntersecting);
+   sync();
+  },{threshold:0}).observe(hero);
+ }
+ sync();
+ (async()=>{
+  // Initial photograph selection is a one-time static update, even if motion is off.
+  let photo=await nextPhoto(-1);
+  while(photo){
+   if(await displayPhoto(photo,true))break;
+   failed.add(photo.index);
+   photo=await nextPhoto(-1);
+  }
+  ready=true;
+  if(photoIndex>=0){prepare();schedulePhoto()}
+ })();
+})();
