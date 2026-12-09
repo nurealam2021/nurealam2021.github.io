@@ -169,5 +169,97 @@ html[data-ambient="on"] .projects-section[data-ambient-visible="yes"] .demo-link
  #ambient-state{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
 @media(prefers-reduced-motion:reduce){
- .enterprise-ambient *, .demo-links{animation:none!important}
+ html:not([data-ambient="on"]) .enterprise-ambient *, .demo-links{animation:none!important}
+}
+
+/* V7.3 — controlled ambient motion + enterprise glass UI.
+   Explicit user choice may enable the decorative layer; other animations still
+   respect the system's reduced-motion preference. */
+@media(prefers-reduced-motion:reduce){
+ html[data-ambient="on"] .enterprise-ambient .circuit-packet{animation:circuit-flow var(--packet-duration,15s) linear var(--packet-delay,0s) infinite running!important}
+ html[data-ambient="on"] .enterprise-ambient .circuit-node-pulse{animation:circuit-breathe 7s ease-in-out var(--node-delay,0s) infinite alternate running!important}
+ html[data-ambient="on"] .enterprise-ambient .circuit-code-motion{animation:circuit-code-flow var(--code-duration,24s) linear var(--code-delay,0s) infinite running!important}
+}
+:root{
+ --glass-top:rgba(34,53,62,.88);
+ --glass-bottom:rgba(20,33,41,.78);
+ --glass-raised:rgba(30,47,56,.88);
+ --glass-border:rgba(176,207,191,.25);
+ --glass-highlight:rgba(230,248,236,.075);
+ --glass-shadow:0 16px 42px rgba(0,0,0,.19),inset 0 1px 0 var(--glass-highlight);
+ --glass-header:rgba(16,26,32,.86);
+ --glass-tint:rgba(21,35,43,.35);
+ --glass-blur:9px;
+}
+html[data-theme="light"]{
+ --glass-top:rgba(255,255,255,.91);
+ --glass-bottom:rgba(238,244,232,.86);
+ --glass-raised:rgba(255,255,255,.94);
+ --glass-border:rgba(66,103,72,.25);
+ --glass-highlight:rgba(255,255,255,.9);
+ --glass-shadow:0 16px 40px rgba(37,67,40,.10),inset 0 1px 0 var(--glass-highlight);
+ --glass-header:rgba(245,246,240,.91);
+ --glass-tint:rgba(233,238,229,.40);
+}
+.enterprise-ambient{background-color:var(--bg)}
+.circuit-traces{opacity:.28}
+.circuit-signals{opacity:.74}
+.circuit-code{opacity:.22}
+.circuit-packet{stroke-dasharray:32 968}
+.circuit-nodes{opacity:.72}
+html[data-theme="light"] .circuit-traces{opacity:.20}
+html[data-theme="light"] .circuit-code{opacity:.15}
+html[data-theme="light"] .circuit-signals{opacity:.52}
+.strip,.career-section,.credentials-section,.projects-section,.research-section{background:var(--glass-tint)}
+/* Opaque fallback, then restrained translucency on capable browsers. */
+.hero-visual,.career-card,.degree-card,.credential-card,.project,.service-card,.skill-grid article,.research-card,.initiative,.deployment-panel,.contact-method{
+ background:var(--card);
+ border:1px solid var(--glass-border);
+ border-radius:18px;
+ box-shadow:var(--glass-shadow);
+}
+.deployment-options article,.career-icon,.service-icon,.contact-symbol,.initiative-art span,.topology-demo{
+ border-color:var(--glass-border);
+ border-radius:10px;
+ background:var(--surface);
+}
+.header .nav{background:var(--header);border-color:var(--glass-border);border-radius:16px;box-shadow:0 9px 34px #0002,inset 0 1px 0 var(--glass-highlight)}
+.secondary,.filter:not(.active),.icon-button{border-color:var(--glass-border)}
+.secondary{background:var(--surface)}
+.quick-action:not(.whatsapp-action){border-color:var(--glass-border);background:var(--card);box-shadow:var(--glass-shadow)}
+.ambient-toggle{gap:7px;font-weight:650;color:var(--text);white-space:nowrap}
+.ambient-toggle[aria-pressed="false"]{border-color:var(--accent)}
+.ambient-toggle[aria-pressed="false"] .ambient-toggle-icon{font-weight:750}
+.tags span{border-color:var(--glass-border);border-radius:6px}
+.certificate-dialog{border-color:var(--glass-border);box-shadow:var(--glass-shadow);border-radius:18px}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .hero-visual,.career-card,.degree-card,.credential-card,.project,.service-card,.skill-grid article,.research-card,.initiative,.deployment-panel,.contact-method{
+  background:linear-gradient(145deg,var(--glass-top),var(--glass-bottom));
+  -webkit-backdrop-filter:blur(var(--glass-blur));
+  backdrop-filter:blur(var(--glass-blur));
+ }
+ .header .nav,.quick-action:not(.whatsapp-action){
+  background:var(--glass-header);
+  -webkit-backdrop-filter:blur(16px) saturate(120%);
+  backdrop-filter:blur(16px) saturate(120%);
+ }
+ .secondary,.filter:not(.active){background:var(--glass-raised)}
+ .deployment-options article,.career-icon,.service-icon,.contact-symbol,.initiative-art span,.topology-demo{background:var(--glass-raised)}
+}
+@media(max-width:1240px){
+ .nav nav{background:var(--bg);border-color:var(--glass-border);border-radius:14px}
+}
+@media(hover:hover) and (pointer:fine){
+ .hero-visual:hover,.career-card:hover,.degree-card:hover,.credential-card:hover,.project:hover,.service-card:hover,.skill-grid article:hover,.research-card:hover,.initiative:hover,.contact-method:hover{
+  border-color:color-mix(in srgb,var(--accent) 68%,var(--glass-border));
+  box-shadow:var(--glass-shadow),0 0 22px color-mix(in srgb,var(--accent) 7%,transparent);
+ }
+}
+@media(max-width:720px){
+ :root{--glass-blur:5px}
+ .circuit-traces{opacity:.20}
+ .circuit-signals{opacity:.54}
+ .circuit-code{opacity:.14}
+ .hero-visual,.career-card,.degree-card,.credential-card,.project,.service-card,.skill-grid article,.research-card,.initiative,.deployment-panel,.contact-method{border-radius:14px}
+ .ambient-toggle{width:46px;padding:0}
 }

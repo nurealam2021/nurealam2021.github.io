@@ -106,7 +106,8 @@ document.querySelector('#year').textContent = new Date().getFullYear();
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => { full.removeAttribute('src'); if (opener) opener.focus(); });
 })();
-/* V7.2 — page-wide decorative motion, persistent preference and tab visibility. */
+
+/* V7.3 — background motion respects OS settings until explicitly enabled. */
 (() => {
  const toggle=document.getElementById('ambient-toggle');
  const label=document.getElementById('ambient-state');
@@ -114,21 +115,26 @@ document.querySelector('#year').textContent = new Date().getFullYear();
  const layer=document.getElementById('enterprise-ambient');
  if(!toggle || !label || !icon || !layer) return;
  const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
- let paused=false;
- try{paused=localStorage.getItem('portfolio-ambient-paused')==='true'}catch(_){}
+ const key='portfolio-ambient-mode-v73';
+ let mode='auto';
+ try{
+  const saved=localStorage.getItem(key);
+  if(saved==='on'||saved==='off')mode=saved;
+  else if(localStorage.getItem('portfolio-ambient-paused')==='true')mode='off';
+ }catch(_){}
+ const enabled=()=>mode==='on'||(mode==='auto'&&!preference.matches);
  const sync=()=>{
-  const enabled=!paused && !preference.matches;
-  document.documentElement.dataset.ambient=enabled && !document.hidden?'on':'off';
-  toggle.setAttribute('aria-pressed',String(enabled));
-  toggle.disabled=preference.matches;
-  label.textContent=preference.matches?'Motion off (system)':enabled?'Motion on':'Motion off';
-  icon.textContent=enabled?'Ⅱ':'▷';
-  toggle.title=preference.matches?'Reduced motion is enabled in your device settings':enabled?'Pause background animation':'Resume background animation';
+  const active=enabled();
+  document.documentElement.dataset.ambient=active&&!document.hidden?'on':'off';
+  toggle.setAttribute('aria-pressed',String(active));
+  toggle.disabled=false;
+  label.textContent=active?'Pause motion':'Enable motion';
+  icon.textContent=active?'Ⅱ':'▷';
+  toggle.title=active?'Pause decorative background animation':mode==='auto'&&preference.matches?'System reduced motion is active. Select to explicitly enable background animation.':'Enable decorative background animation';
  };
  toggle.addEventListener('click',()=>{
-  if(preference.matches)return;
-  paused=!paused;
-  try{localStorage.setItem('portfolio-ambient-paused',String(paused))}catch(_){}
+  mode=enabled()?'off':'on';
+  try{localStorage.setItem(key,mode)}catch(_){}
   sync();
  });
  if(preference.addEventListener)preference.addEventListener('change',sync);
