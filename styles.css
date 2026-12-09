@@ -404,3 +404,10 @@ html[data-ambient="on"] .hero-photo-layer.is-active{transition-delay:0s}
 @media(prefers-reduced-motion:reduce){
  .hero-slogan,.hero-photo-layer{transition:none!important;transform:none!important}
 }
+
+/* V7.5.1 — responsive typography for longer rotating slogans. */
+.hero-headlines .hero-slogan{ text-wrap:balance; }
+.hero-headlines .hero-slogan--long{font-size:.68em;line-height:1.14;letter-spacing:-.035em}
+@media(max-width:720px){
+ .hero-headlines .hero-slogan--long{font-size:.72em;line-height:1.16}
+}
